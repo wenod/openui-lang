@@ -91,6 +91,10 @@ with data: Stack(children: [Text(text: "Support", variant: "heading"), Metric(la
 - `dataSources` and provenance (lang-core 1.2.0). Tracked in [#2](https://github.com/wenod/openui-lang/issues/2).
 - Upstream 1.1 fixtures, once published. Tracked in [#3](https://github.com/wenod/openui-lang/issues/3).
 
+## In use
+
+[Magnum](https://magnumade.com), a native desktop app for coding agents built in Rust and GPUI, uses this crate to draw what agents write as native pages.
+
 ## Contributing
 
 Bug reports, conformance gaps and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the tests are organised, and [SECURITY.md](SECURITY.md) for reporting a way that model output can get past the limits. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).

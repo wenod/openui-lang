@@ -6,7 +6,7 @@ All notable changes to this crate are recorded here. The format follows [Keep a 
 
 ### Added
 
-- README: badges, a "Why it matters" section, links to the roadmap issues.
+- README: badges, a "Why it matters" section, an "In use" section, links to the roadmap issues.
 - CONTRIBUTING.md, SECURITY.md, issue templates and a pull request template.
 
 ## [0.1.1] - 2026-12-03
