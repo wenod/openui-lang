@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security report
+    url: https://github.com/wenod/openui-lang/security/advisories/new
+    about: Please report ways past the limits privately.
