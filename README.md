@@ -1,10 +1,25 @@
 # openui-lang
 
+[![crates.io](https://img.shields.io/crates/v/openui-lang.svg)](https://crates.io/crates/openui-lang)
+[![docs.rs](https://img.shields.io/docsrs/openui-lang)](https://docs.rs/openui-lang)
+[![CI](https://github.com/wenod/openui-lang/actions/workflows/ci.yml/badge.svg)](https://github.com/wenod/openui-lang/actions/workflows/ci.yml)
+[![Conformance](https://img.shields.io/badge/OpenUI%20conformance-59%2F59%20%2B%2012%2F12-brightgreen)](#conformance)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 [OpenUI Lang](https://github.com/thesysdev/openui) in Rust. OpenUI Lang is the compact language a model writes to describe a user interface. This crate reads it, checks it and runs it without any UI, so a native app, a game engine, a terminal or a server can draw or check what a model wrote.
 
 It is a port of OpenUI's own `@openuidev/lang-core`, and it passes the full upstream conformance suite.
 
 This is an unofficial implementation and is not affiliated with Thesys, the authors of OpenUI.
+
+## Why it matters
+
+Generative UI lets a model answer with an interface instead of a wall of text. The reference runtime for OpenUI Lang is JavaScript, which leaves native apps, game engines, terminals and Rust servers to either embed a JS engine or reimplement the semantics by hand. This crate gives them the same behaviour in safe Rust.
+
+- **Full conformance, not a subset.** Every upstream program fixture (59 of 59) and interaction fixture (12 of 12) passes, streamed chunk by chunk and as one parse, on Linux, macOS and Windows in CI.
+- **Listed by upstream.** OpenUI includes this crate in its [official examples catalog](https://github.com/thesysdev/openui/blob/main/docs/lib/examples-catalog.ts) as "Rust (openui-lang)".
+- **Built for untrusted model output.** Hard limits on nesting, size and evaluation steps, with a hostile-input test suite at the 256 KB program cap that CI runs in release mode.
+- **Host stays in control.** The runtime never fetches, navigates or calls tools by itself. It returns effects, and hosts can refuse mutations, `@Run` or any data tool.
 
 ## What it does
 
@@ -72,8 +87,13 @@ with data: Stack(children: [Text(text: "Support", variant: "heading"), Metric(la
 
 ## Not included yet
 
-- Prompt generation from a library (prompt.md). Write the system prompt yourself for now.
-- `dataSources` and provenance (lang-core 1.2.0).
+- Prompt generation from a library (prompt.md). Write the system prompt yourself for now. Tracked in [#1](https://github.com/wenod/openui-lang/issues/1).
+- `dataSources` and provenance (lang-core 1.2.0). Tracked in [#2](https://github.com/wenod/openui-lang/issues/2).
+- Upstream 1.1 fixtures, once published. Tracked in [#3](https://github.com/wenod/openui-lang/issues/3).
+
+## Contributing
+
+Bug reports, conformance gaps and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how the tests are organised, and [SECURITY.md](SECURITY.md) for reporting a way that model output can get past the limits. Changes are recorded in [CHANGELOG.md](CHANGELOG.md).
 
 ## Licence
 

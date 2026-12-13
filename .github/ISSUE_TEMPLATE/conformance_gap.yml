@@ -1,0 +1,26 @@
+name: Conformance gap
+description: This crate and @openuidev/lang-core behave differently.
+labels: [bug]
+body:
+  - type: textarea
+    id: program
+    attributes:
+      label: Program and library
+      description: The program, and the LibrarySpec JSON if it matters.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: difference
+    attributes:
+      label: lang-core output vs this crate
+      description: What lang-core produces, and what this crate produces.
+    validations:
+      required: true
+  - type: input
+    id: langcore
+    attributes:
+      label: lang-core version compared against
+      placeholder: "1.2.0"
+    validations:
+      required: true
